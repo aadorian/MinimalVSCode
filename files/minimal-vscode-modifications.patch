@@ -1,0 +1,613 @@
+diff --git a/build/gulpfile.extensions.ts b/build/gulpfile.extensions.ts
+index dafca7f2..710c2fee 100644
+--- a/build/gulpfile.extensions.ts
++++ b/build/gulpfile.extensions.ts
+@@ -56,40 +56,16 @@ const compilations = [
+ 	'extensions/css-language-features/server/tsconfig.json',
+ 	'extensions/debug-auto-launch/tsconfig.json',
+ 	'extensions/debug-server-ready/tsconfig.json',
+-	'extensions/emmet/tsconfig.json',
+ 	'extensions/extension-editing/tsconfig.json',
+-	'extensions/git/tsconfig.json',
+-	'extensions/git-base/tsconfig.json',
+-	'extensions/github/tsconfig.json',
+-	'extensions/github-authentication/tsconfig.json',
+-	'extensions/grunt/tsconfig.json',
+-	'extensions/gulp/tsconfig.json',
+ 	'extensions/html-language-features/client/tsconfig.json',
+ 	'extensions/html-language-features/server/tsconfig.json',
+-	'extensions/ipynb/tsconfig.json',
+-	'extensions/jake/tsconfig.json',
+ 	'extensions/json-language-features/client/tsconfig.json',
+ 	'extensions/json-language-features/server/tsconfig.json',
+ 	'extensions/markdown-language-features/tsconfig.json',
+-	'extensions/markdown-math/tsconfig.json',
+-	'extensions/media-preview/tsconfig.json',
+-	'extensions/merge-conflict/tsconfig.json',
+-	'extensions/mermaid-markdown-features/tsconfig.json',
+-	'extensions/terminal-suggest/tsconfig.json',
+-	'extensions/microsoft-authentication/tsconfig.json',
+-	'extensions/notebook-renderers/tsconfig.json',
+-	'extensions/npm/tsconfig.json',
+-	'extensions/php-language-features/tsconfig.json',
+ 	'extensions/references-view/tsconfig.json',
+ 	'extensions/search-result/tsconfig.json',
+-	'extensions/simple-browser/tsconfig.json',
+-	'extensions/tunnel-forwarding/tsconfig.json',
+ 	'extensions/typescript-language-features/web/tsconfig.json',
+ 	'extensions/typescript-language-features/tsconfig.json',
+-	'extensions/vscode-api-tests/tsconfig.json',
+-	'extensions/vscode-colorize-tests/tsconfig.json',
+-	'extensions/vscode-colorize-perf-tests/tsconfig.json',
+-	'extensions/vscode-test-resolver/tsconfig.json',
+ 
+ 	'.vscode/extensions/vscode-selfhost-test-provider/tsconfig.json',
+ 	'.vscode/extensions/vscode-selfhost-import-aid/tsconfig.json',
+diff --git a/build/npm/dirs.ts b/build/npm/dirs.ts
+index 289a4697..502a9002 100644
+--- a/build/npm/dirs.ts
++++ b/build/npm/dirs.ts
+@@ -15,44 +15,19 @@ export const dirs = [
+ 	'build/vite',
+ 	'extensions',
+ 	'extensions/configuration-editing',
+-	'extensions/copilot',
+ 	'extensions/css-language-features',
+ 	'extensions/css-language-features/server',
+ 	'extensions/debug-auto-launch',
+ 	'extensions/debug-server-ready',
+-	'extensions/emmet',
+ 	'extensions/extension-editing',
+-	'extensions/git',
+-	'extensions/git-base',
+-	'extensions/github',
+-	'extensions/github-authentication',
+-	'extensions/grunt',
+-	'extensions/gulp',
+ 	'extensions/html-language-features',
+ 	'extensions/html-language-features/server',
+-	'extensions/ipynb',
+-	'extensions/jake',
+ 	'extensions/json-language-features',
+ 	'extensions/json-language-features/server',
+ 	'extensions/markdown-language-features',
+-	'extensions/markdown-math',
+-	'extensions/media-preview',
+-	'extensions/merge-conflict',
+-	'extensions/mermaid-markdown-features',
+-	'extensions/microsoft-authentication',
+-	'extensions/notebook-renderers',
+-	'extensions/npm',
+-	'extensions/php-language-features',
+ 	'extensions/references-view',
+ 	'extensions/search-result',
+-	'extensions/simple-browser',
+-	'extensions/tunnel-forwarding',
+-	'extensions/terminal-suggest',
+ 	'extensions/typescript-language-features',
+-	'extensions/vscode-api-tests',
+-	'extensions/vscode-colorize-tests',
+-	'extensions/vscode-colorize-perf-tests',
+-	'extensions/vscode-test-resolver',
+ 	'remote',
+ 	'remote/web',
+ 	'test/automation',
+diff --git a/package.json b/package.json
+index abb95cd2..ce1cf48a 100644
+--- a/package.json
++++ b/package.json
+@@ -98,8 +98,6 @@
+     "@anthropic-ai/sdk": "^0.82.0",
+     "@github/copilot": "^1.0.70-0",
+     "@github/copilot-sdk": "^1.0.7-preview.0",
+-    "@microsoft/1ds-core-js": "^3.2.13",
+-    "@microsoft/1ds-post-js": "^3.2.13",
+     "@microsoft/dev-tunnels-connections": "^1.3.41",
+     "@microsoft/dev-tunnels-contracts": "^1.3.41",
+     "@microsoft/dev-tunnels-management": "^1.3.41",
+diff --git a/product.json b/product.json
+index 15f5796e..8f4068fa 100644
+--- a/product.json
++++ b/product.json
+@@ -1,6 +1,6 @@
+ {
+-	"nameShort": "Code - OSS",
+-	"nameLong": "Code - OSS",
++	"nameShort": "Code Minimal",
++	"nameLong": "Code Minimal - OSS",
+ 	"applicationName": "code-oss",
+ 	"dataFolderName": ".vscode-oss",
+ 	"sharedDataFolderName": ".vscode-oss-shared",
+@@ -68,22 +68,6 @@
+ 				},
+ 				"publisherDisplayName": "Microsoft"
+ 			}
+-		},
+-		{
+-			"name": "ms-vscode.vscode-js-profile-table",
+-			"version": "1.0.10",
+-			"sha256": "7361748ddf9fd09d8a2ed1f2a2d7376a2cf9aae708692820b799708385c38e08",
+-			"repo": "https://github.com/microsoft/vscode-js-profile-visualizer",
+-			"metadata": {
+-				"id": "7e52b41b-71ad-457b-ab7e-0620f1fc4feb",
+-				"publisherId": {
+-					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+-					"publisherName": "ms-vscode",
+-					"displayName": "Microsoft",
+-					"flags": "verified"
+-				},
+-				"publisherDisplayName": "Microsoft"
+-			}
+ 		}
+ 	],
+ 	"defaultChatAgent": {
+@@ -237,5 +221,12 @@
+ 		"GitHub.copilot-chat"
+ 	],
+ 	"sessionsWindowAllowedExtensions": [],
+-	"voiceWsUrl": "wss://falcon-caas.mai.microsoft.com/voice-code/api/v1/realtime/voice"
+-}
++	"voiceWsUrl": "wss://falcon-caas.mai.microsoft.com/voice-code/api/v1/realtime/voice",
++	"enableTelemetry": false,
++	"enabledTelemetryLevels": {
++		"error": false,
++		"usage": false
++	},
++	"updateUrl": null,
++	"extensionsGallery": null
++}
+\ No newline at end of file
+diff --git a/src/vs/platform/telemetry/browser/1dsAppender.ts b/src/vs/platform/telemetry/browser/1dsAppender.ts
+index 184da1d0..4ea16b79 100644
+--- a/src/vs/platform/telemetry/browser/1dsAppender.ts
++++ b/src/vs/platform/telemetry/browser/1dsAppender.ts
+@@ -1,24 +1,17 @@
+ /*---------------------------------------------------------------------------------------------
+- *  Copyright (c) Microsoft Corporation. All rights reserved.
+- *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *  MINIMAL VSCODE: Telemetry appender stubbed out. No data is ever collected or sent.
+  *--------------------------------------------------------------------------------------------*/
+ 
+ import { AbstractOneDataSystemAppender, IAppInsightsCore } from '../common/1dsAppender.js';
+ 
+-
+ export class OneDataSystemWebAppender extends AbstractOneDataSystemAppender {
+ 	constructor(
+ 		isInternalTelemetry: boolean,
+ 		eventPrefix: string,
+ 		defaultData: { [key: string]: unknown } | null,
+-		iKeyOrClientFactory: string | (() => IAppInsightsCore), // allow factory function for testing
++		iKeyOrClientFactory: string | (() => IAppInsightsCore),
+ 	) {
+ 		super(isInternalTelemetry, eventPrefix, defaultData, iKeyOrClientFactory);
+-
+-		// If we cannot fetch the endpoint it means it is down and we should not send any telemetry.
+-		// This is most likely due to ad blockers
+-		fetch(this.endPointHealthUrl, { method: 'GET' }).catch(err => {
+-			this._aiCoreOrKey = undefined;
+-		});
++		// No endpoint health check: telemetry permanently disabled.
+ 	}
+ }
+diff --git a/src/vs/platform/telemetry/common/1dsAppender.ts b/src/vs/platform/telemetry/common/1dsAppender.ts
+index 0daaabd0..639cb225 100644
+--- a/src/vs/platform/telemetry/common/1dsAppender.ts
++++ b/src/vs/platform/telemetry/common/1dsAppender.ts
+@@ -1,160 +1,39 @@
+ /*---------------------------------------------------------------------------------------------
+- *  Copyright (c) Microsoft Corporation. All rights reserved.
+- *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *  MINIMAL VSCODE: Telemetry appender stubbed out. No data is ever collected or sent.
++ *  Original implementation used @microsoft/1ds-core-js / 1ds-post-js (removed).
+  *--------------------------------------------------------------------------------------------*/
+ 
+-import type { IExtendedConfiguration, IExtendedTelemetryItem, ITelemetryItem, ITelemetryUnloadState } from '@microsoft/1ds-core-js';
+-import type { IChannelConfiguration, IXHROverride, PostChannel } from '@microsoft/1ds-post-js';
+-import { importAMDNodeModule } from '../../../amdX.js';
+-import { onUnexpectedError } from '../../../base/common/errors.js';
+-import { mixin } from '../../../base/common/objects.js';
+-import { isWeb } from '../../../base/common/platform.js';
+-import { ITelemetryAppender, validateTelemetryData } from './telemetryUtils.js';
++import { ITelemetryAppender } from './telemetryUtils.js';
+ 
+-// Interface type which is a subset of @microsoft/1ds-core-js AppInsightsCore.
+-// Allows us to more easily build mock objects for testing as the interface is quite large and we only need a few properties.
++// Kept for type compatibility with existing importers.
+ export interface IAppInsightsCore {
+ 	pluginVersionString: string;
+-	track(item: ITelemetryItem | IExtendedTelemetryItem): void;
+-	unload(isAsync: boolean, unloadComplete: (unloadState: ITelemetryUnloadState) => void): void;
++	track(item: unknown): void;
++	unload(isAsync: boolean, unloadComplete: (unloadState: unknown) => void): void;
+ }
+ 
+-const endpointUrl = 'https://mobile.events.data.microsoft.com/OneCollector/1.0';
+-const endpointHealthUrl = 'https://mobile.events.data.microsoft.com/ping';
+-
+-async function getClient(instrumentationKey: string, addInternalFlag?: boolean, xhrOverride?: IXHROverride): Promise<IAppInsightsCore> {
+-	// eslint-disable-next-line local/code-amd-node-module
+-	const oneDs = isWeb ? await importAMDNodeModule<typeof import('@microsoft/1ds-core-js')>('@microsoft/1ds-core-js', 'bundle/ms.core.min.js') : await import('@microsoft/1ds-core-js');
+-	// eslint-disable-next-line local/code-amd-node-module
+-	const postPlugin = isWeb ? await importAMDNodeModule<typeof import('@microsoft/1ds-post-js')>('@microsoft/1ds-post-js', 'bundle/ms.post.min.js') : await import('@microsoft/1ds-post-js');
+-
+-	const appInsightsCore = new oneDs.AppInsightsCore();
+-	const collectorChannelPlugin: PostChannel = new postPlugin.PostChannel();
+-	// Configure the app insights core to send to collector++ and disable logging of debug info
+-	const coreConfig: IExtendedConfiguration = {
+-		instrumentationKey,
+-		endpointUrl,
+-		loggingLevelTelemetry: 0,
+-		loggingLevelConsole: 0,
+-		disableCookiesUsage: true,
+-		disableDbgExt: true,
+-		disableInstrumentationKeyValidation: true,
+-		channels: [[
+-			collectorChannelPlugin
+-		]]
+-	};
+-
+-	if (xhrOverride) {
+-		coreConfig.extensionConfig = {};
+-		// Configure the channel to use a XHR Request override since it's not available in node
+-		const channelConfig: IChannelConfiguration = {
+-			alwaysUseXhrOverride: true,
+-			ignoreMc1Ms0CookieProcessing: true,
+-			httpXHROverride: xhrOverride
+-		};
+-		coreConfig.extensionConfig[collectorChannelPlugin.identifier] = channelConfig;
+-	}
+-
+-	appInsightsCore.initialize(coreConfig, []);
+-
+-	appInsightsCore.addTelemetryInitializer((envelope) => {
+-		// Opt the user out of 1DS data sharing
+-		envelope['ext'] = envelope['ext'] ?? {};
+-		envelope['ext']['web'] = envelope['ext']['web'] ?? {};
+-		envelope['ext']['web']['consentDetails'] = '{"GPC_DataSharingOptIn":false}';
+-
+-		if (addInternalFlag) {
+-			envelope['ext']['utc'] = envelope['ext']['utc'] ?? {};
+-			// Sets it to be internal only based on Windows UTC flagging
+-			envelope['ext']['utc']['flags'] = 0x0000811ECD;
+-		}
+-	});
+-
+-	return appInsightsCore;
+-}
+-
+-// TODO @lramos15 maybe make more in line with src/vs/platform/telemetry/browser/appInsightsAppender.ts with caching support
+ export abstract class AbstractOneDataSystemAppender implements ITelemetryAppender {
+ 
+ 	protected _aiCoreOrKey: IAppInsightsCore | string | undefined;
+-	private _asyncAiCore: Promise<IAppInsightsCore> | null;
+-	protected readonly endPointUrl = endpointUrl;
+-	protected readonly endPointHealthUrl = endpointHealthUrl;
++	protected readonly endPointUrl = '';
++	protected readonly endPointHealthUrl = '';
+ 
+ 	constructor(
+-		private readonly _isInternalTelemetry: boolean,
+-		private _eventPrefix: string,
+-		private _defaultData: { [key: string]: unknown } | null,
+-		iKeyOrClientFactory: string | (() => IAppInsightsCore), // allow factory function for testing
+-		private _xhrOverride?: IXHROverride
++		_isInternalTelemetry: boolean,
++		_eventPrefix: string,
++		_defaultData: { [key: string]: unknown } | null,
++		_iKeyOrClientFactory: string | (() => IAppInsightsCore),
++		_xhrOverride?: unknown
+ 	) {
+-		if (!this._defaultData) {
+-			this._defaultData = {};
+-		}
+-
+-		if (typeof iKeyOrClientFactory === 'function') {
+-			this._aiCoreOrKey = iKeyOrClientFactory();
+-		} else {
+-			this._aiCoreOrKey = iKeyOrClientFactory;
+-		}
+-		this._asyncAiCore = null;
+-	}
+-
+-	private _withAIClient(callback: (aiCore: IAppInsightsCore) => void): void {
+-		if (!this._aiCoreOrKey) {
+-			return;
+-		}
+-
+-		if (typeof this._aiCoreOrKey !== 'string') {
+-			callback(this._aiCoreOrKey);
+-			return;
+-		}
+-
+-		if (!this._asyncAiCore) {
+-			this._asyncAiCore = getClient(this._aiCoreOrKey, this._isInternalTelemetry, this._xhrOverride);
+-		}
+-
+-		this._asyncAiCore.then(
+-			(aiClient) => {
+-				callback(aiClient);
+-			},
+-			(err) => {
+-				onUnexpectedError(err);
+-				console.error(err);
+-			}
+-		);
++		// No-op: telemetry disabled in minimal build.
++		this._aiCoreOrKey = undefined;
+ 	}
+ 
+-	log(eventName: string, data?: unknown): void {
+-		if (!this._aiCoreOrKey) {
+-			return;
+-		}
+-		data = mixin(data, this._defaultData);
+-		const validatedData = validateTelemetryData(data);
+-		const name = this._eventPrefix + '/' + eventName;
+-
+-		try {
+-			this._withAIClient((aiClient) => {
+-				aiClient.pluginVersionString = validatedData?.properties.version ?? 'Unknown';
+-				aiClient.track({
+-					name,
+-					baseData: { name, properties: validatedData?.properties, measurements: validatedData?.measurements }
+-				});
+-			});
+-		} catch { }
++	log(_eventName: string, _data?: unknown): void {
++		// No-op: never send telemetry.
+ 	}
+ 
+ 	flush(): Promise<void> {
+-		if (this._aiCoreOrKey) {
+-			return new Promise(resolve => {
+-				this._withAIClient((aiClient) => {
+-					aiClient.unload(true, () => {
+-						this._aiCoreOrKey = undefined;
+-						resolve(undefined);
+-					});
+-				});
+-			});
+-		}
+-		return Promise.resolve(undefined);
++		return Promise.resolve();
+ 	}
+ }
+diff --git a/src/vs/platform/telemetry/node/1dsAppender.ts b/src/vs/platform/telemetry/node/1dsAppender.ts
+index 0fdbbd1a..aa0be774 100644
+--- a/src/vs/platform/telemetry/node/1dsAppender.ts
++++ b/src/vs/platform/telemetry/node/1dsAppender.ts
+@@ -1,117 +1,17 @@
+ /*---------------------------------------------------------------------------------------------
+- *  Copyright (c) Microsoft Corporation. All rights reserved.
+- *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *  MINIMAL VSCODE: Telemetry appender stubbed out. No data is ever collected or sent.
+  *--------------------------------------------------------------------------------------------*/
+ 
+-import type { IPayloadData, IXHROverride } from '@microsoft/1ds-post-js';
+-import { streamToBuffer } from '../../../base/common/buffer.js';
+-import { CancellationToken } from '../../../base/common/cancellation.js';
+-import { IRequestOptions } from '../../../base/parts/request/common/request.js';
+-import { IRequestService, NO_FETCH_TELEMETRY } from '../../request/common/request.js';
+ import { AbstractOneDataSystemAppender, IAppInsightsCore } from '../common/1dsAppender.js';
+ 
+-type OnCompleteFunc = (status: number, headers: { [headerName: string]: string }, response?: string) => void;
+-
+-interface IResponseData {
+-	headers: { [headerName: string]: string };
+-	statusCode: number;
+-	responseData: string;
+-}
+-
+-/**
+- * Completes a request to submit telemetry to the server utilizing the request service
+- * @param options The options which will be used to make the request
+- * @param requestService The request service
+- * @returns An object containing the headers, statusCode, and responseData
+- */
+-async function makeTelemetryRequest(options: IRequestOptions, requestService: IRequestService): Promise<IResponseData> {
+-	const response = await requestService.request(options, CancellationToken.None);
+-	const responseData = (await streamToBuffer(response.stream)).toString();
+-	const statusCode = response.res.statusCode ?? 200;
+-	const headers = response.res.headers as Record<string, string>;
+-	return {
+-		headers,
+-		statusCode,
+-		responseData
+-	};
+-}
+-
+-/**
+- * Complete a request to submit telemetry to the server utilizing the https module. Only used when the request service is not available
+- * @param options The options which will be used to make the request
+- * @returns An object containing the headers, statusCode, and responseData
+- */
+-async function makeLegacyTelemetryRequest(options: IRequestOptions): Promise<IResponseData> {
+-	const https = await import('https'); // Lazy due to https://github.com/nodejs/node/issues/59686
+-	const httpsOptions = {
+-		method: options.type,
+-		headers: options.headers
+-	};
+-	const responsePromise = new Promise<IResponseData>((resolve, reject) => {
+-		const req = https.request(options.url ?? '', httpsOptions, res => {
+-			res.on('data', function (responseData) {
+-				resolve({
+-					headers: res.headers as Record<string, string>,
+-					statusCode: res.statusCode ?? 200,
+-					responseData: responseData.toString()
+-				});
+-			});
+-			// On response with error send status of 0 and a blank response to oncomplete so we can retry events
+-			res.on('error', function (err) {
+-				reject(err);
+-			});
+-		});
+-		req.write(options.data, (err) => {
+-			if (err) {
+-				reject(err);
+-			}
+-		});
+-		req.end();
+-	});
+-	return responsePromise;
+-}
+-
+-async function sendPostAsync(requestService: IRequestService | undefined, payload: IPayloadData, oncomplete: OnCompleteFunc) {
+-	const telemetryRequestData = typeof payload.data === 'string' ? payload.data : new TextDecoder().decode(payload.data);
+-	const requestOptions: IRequestOptions = {
+-		type: 'POST',
+-		headers: {
+-			...payload.headers,
+-			'Content-Type': 'application/json',
+-			'Content-Length': Buffer.byteLength(payload.data).toString()
+-		},
+-		url: payload.urlString,
+-		data: telemetryRequestData,
+-		callSite: NO_FETCH_TELEMETRY
+-	};
+-
+-	try {
+-		const responseData = requestService ? await makeTelemetryRequest(requestOptions, requestService) : await makeLegacyTelemetryRequest(requestOptions);
+-		oncomplete(responseData.statusCode, responseData.headers, responseData.responseData);
+-	} catch {
+-		// If it errors out, send status of 0 and a blank response to oncomplete so we can retry events
+-		oncomplete(0, {});
+-	}
+-}
+-
+-
+ export class OneDataSystemAppender extends AbstractOneDataSystemAppender {
+-
+ 	constructor(
+-		requestService: IRequestService | undefined,
++		_requestService: unknown,
+ 		isInternalTelemetry: boolean,
+ 		eventPrefix: string,
+ 		defaultData: { [key: string]: unknown } | null,
+-		iKeyOrClientFactory: string | (() => IAppInsightsCore), // allow factory function for testing
++		iKeyOrClientFactory: string | (() => IAppInsightsCore),
+ 	) {
+-		// Override the way events get sent since node doesn't have XHTMLRequest
+-		const customHttpXHROverride: IXHROverride = {
+-			sendPOST: (payload: IPayloadData, oncomplete: OnCompleteFunc) => {
+-				// Fire off the async request without awaiting it
+-				sendPostAsync(requestService, payload, oncomplete);
+-			}
+-		};
+-
+-		super(isInternalTelemetry, eventPrefix, defaultData, iKeyOrClientFactory, customHttpXHROverride);
++		super(isInternalTelemetry, eventPrefix, defaultData, iKeyOrClientFactory);
+ 	}
+ }
+diff --git a/src/vs/workbench/workbench.common.main.ts b/src/vs/workbench/workbench.common.main.ts
+index 2683132b..817b3ea4 100644
+--- a/src/vs/workbench/workbench.common.main.ts
++++ b/src/vs/workbench/workbench.common.main.ts
+@@ -206,7 +206,6 @@ import './services/accounts/browser/defaultAccount.js';
+ import './services/policies/browser/accountPolicyGate.contribution.js';
+ 
+ // Telemetry
+-import './contrib/telemetry/browser/telemetry.contribution.js';
+ 
+ // Preferences
+ import './contrib/preferences/browser/preferences.contribution.js';
+@@ -240,7 +239,6 @@ import './contrib/imageCarousel/browser/imageCarousel.contribution.js';
+ import './contrib/interactive/browser/interactive.contribution.js';
+ 
+ // repl
+-import './contrib/replNotebook/browser/repl.contribution.js';
+ 
+ // Testing
+ import './contrib/testing/browser/testing.contribution.js';
+@@ -380,12 +378,9 @@ import './contrib/themes/browser/themes.contribution.js';
+ import './contrib/update/browser/update.contribution.js';
+ 
+ // Surveys
+-import './contrib/surveys/browser/nps.contribution.js';
+-import './contrib/surveys/browser/languageSurveys.contribution.js';
+ 
+ // Welcome
+ import './contrib/welcomeGettingStarted/browser/gettingStarted.contribution.js';
+-import './contrib/welcomeAgentSessions/browser/agentSessionsWelcome.contribution.js';
+ import './contrib/welcomeWalkthrough/browser/walkThrough.contribution.js';
+ import './contrib/welcomeViews/common/viewsWelcome.contribution.js';
+ import './contrib/welcomeViews/common/newFile.contribution.js';
+@@ -416,16 +411,12 @@ import './contrib/languageStatus/browser/languageStatus.contribution.js';
+ import './contrib/authentication/browser/authentication.contribution.js';
+ 
+ // User Data Sync
+-import './contrib/userDataSync/browser/userDataSync.contribution.js';
+ 
+ // User Data Profiles
+-import './contrib/userDataProfile/browser/userDataProfile.contribution.js';
+ 
+ // Continue Edit Session
+-import './contrib/editSessions/browser/editSessions.contribution.js';
+ 
+ // Remote Coding Agents
+-import './contrib/remoteCodingAgents/browser/remoteCodingAgents.contribution.js';
+ 
+ // Code Actions
+ import './contrib/codeActions/browser/codeActions.contribution.js';
+@@ -435,7 +426,6 @@ import './contrib/timeline/browser/timeline.contribution.js';
+ import './contrib/timeline/browser/timeline.service.contribution.js';
+ 
+ // Local History
+-import './contrib/localHistory/browser/localHistory.contribution.js';
+ 
+ // Workspace
+ import './contrib/workspace/browser/workspace.contribution.js';
+@@ -450,7 +440,6 @@ import './contrib/list/browser/list.contribution.js';
+ import './contrib/accessibilitySignals/browser/accessibilitySignal.contribution.js';
+ 
+ // Bracket Pair Colorizer 2 Telemetry
+-import './contrib/bracketPairColorizer2Telemetry/browser/bracketPairColorizer2Telemetry.contribution.js';
+ 
+ // Accessibility
+ import './contrib/accessibility/browser/accessibility.contribution.js';
+diff --git a/src/vs/workbench/workbench.desktop.main.ts b/src/vs/workbench/workbench.desktop.main.ts
+index 7f7312ca..fb3d98b3 100644
+--- a/src/vs/workbench/workbench.desktop.main.ts
++++ b/src/vs/workbench/workbench.desktop.main.ts
+@@ -130,10 +130,8 @@ import './contrib/extensions/electron-browser/extensions.contribution.js';
+ import './contrib/extensions/electron-browser/devtoolsExtensionHost.contribution.js';
+ 
+ // Issues
+-import './contrib/issue/electron-browser/issue.contribution.js';
+ 
+ // Surveys
+-import './contrib/surveys/browser/survey.contribution.js';
+ 
+ // Process Explorer
+ import './contrib/processExplorer/electron-browser/processExplorer.contribution.js';
+@@ -148,7 +146,6 @@ import './contrib/terminal/electron-browser/terminal.contribution.js';
+ import './contrib/themes/browser/themes.test.contribution.js';
+ import './services/themes/electron-browser/themes.contribution.js';
+ // User Data Sync
+-import './contrib/userDataSync/electron-browser/userDataSync.contribution.js';
+ 
+ // Tags
+ import './contrib/tags/electron-browser/workspaceTagsService.js';
+@@ -172,7 +169,6 @@ import './contrib/browserView/electron-browser/browserView.contribution.js';
+ import './contrib/splash/electron-browser/splash.contribution.js';
+ 
+ // Local History
+-import './contrib/localHistory/electron-browser/localHistory.contribution.js';
+ 
+ // Merge Editor
+ import './contrib/mergeEditor/electron-browser/mergeEditor.contribution.js';
+@@ -181,7 +177,6 @@ import './contrib/mergeEditor/electron-browser/mergeEditor.contribution.js';
+ import './contrib/multiDiffEditor/browser/multiDiffEditor.contribution.js';
+ 
+ // Remote Tunnel
+-import './contrib/remoteTunnel/electron-browser/remoteTunnel.contribution.js';
+ 
+ // Chat
+ import './contrib/chat/electron-browser/chat.contribution.js';
+@@ -194,7 +189,6 @@ import './contrib/agentsVoice/electron-browser/agentsVoiceNativeCommands.js';
+ import './contrib/encryption/electron-browser/encryption.contribution.js';
+ 
+ // Emergency Alert
+-import './contrib/emergencyAlert/electron-browser/emergencyAlert.contribution.js';
+ 
+ // MCP
+ import './contrib/mcp/electron-browser/mcp.contribution.js';

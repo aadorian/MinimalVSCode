@@ -1,0 +1,95 @@
+diff --git a/prune-minimal.sh b/prune-minimal.sh
+new file mode 100644
+index 00000000..50e20a05
+--- /dev/null
++++ b/prune-minimal.sh
+@@ -0,0 +1,89 @@
++#!/bin/bash
++# prune-minimal.sh — executed against microsoft/vscode main (2026)
++set -e
++cd "$(dirname "$0")"
++
++echo "== Phase 1: Remove workbench contrib features =="
++CONTRIB_REMOVE=(
++  # Telemetry & tracking
++  telemetry editTelemetry bracketPairColorizer2Telemetry surveys emergencyAlert
++  # AI agent surfaces (low-coupling ones; chat/inlineChat/mcp kept — see report)
++  welcomeAgentSessions agentsVoice remoteCodingAgents
++  # Notebooks
++  notebook replNotebook interactive
++  # Dev-workflow UI
++  testing timeline comments scm localHistory searchEditor
++  # Cloud & sync
++  editSessions userDataSync userDataProfile remoteTunnel
++  # Misc
++  speech issue update
++)
++for c in "${CONTRIB_REMOVE[@]}"; do
++  if [ -d "src/vs/workbench/contrib/$c" ]; then
++    rm -rf "src/vs/workbench/contrib/$c"
++    echo "  removed contrib/$c"
++  fi
++done
++
++echo "== Phase 2: Remove AI sessions app =="
++rm -rf src/vs/sessions && echo "  removed src/vs/sessions"
++
++echo "== Phase 3: Strip imports of removed contribs from entry files =="
++ENTRY_FILES=(
++  src/vs/workbench/workbench.common.main.ts
++  src/vs/workbench/workbench.desktop.main.ts
++  src/vs/workbench/workbench.web.main.internal.ts
++)
++PATTERN=$(IFS='|'; echo "${CONTRIB_REMOVE[*]}")
++for f in "${ENTRY_FILES[@]}"; do
++  before=$(wc -l < "$f")
++  grep -vE "contrib/($PATTERN)/" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
++  after=$(wc -l < "$f")
++  echo "  $f: removed $((before-after)) import lines"
++done
++
++echo "== Phase 4: Prune bundled extensions =="
++KEEP_EXT=(
++  configuration-editing extension-editing theme-defaults
++  typescript-basics typescript-language-features javascript
++  json json-language-features
++  markdown-basics markdown-language-features
++  html html-language-features css css-language-features
++  debug-auto-launch debug-server-ready references-view search-result
++  log shellscript yaml xml ini types
++  # build infra files kept automatically (not dirs)
++)
++cd extensions
++for d in */; do
++  name="${d%/}"
++  keep=0
++  for k in "${KEEP_EXT[@]}"; do [ "$name" = "$k" ] && keep=1 && break; done
++  if [ $keep -eq 0 ]; then rm -rf "$name"; echo "  removed extension: $name"; fi
++done
++cd ..
++
++echo "== Phase 5: Remove telemetry appenders & deps =="
++# 1DS (OneDataService / Application Insights successor) appender
++rm -f src/vs/platform/telemetry/common/1dsAppender.ts
++rm -f src/vs/platform/telemetry/node/1dsAppender.ts 2>/dev/null || true
++# Strip 1ds deps from package.json
++sed -i '/"@microsoft\/1ds-core-js"/d; /"@microsoft\/1ds-post-js"/d' package.json
++echo "  removed 1dsAppender + @microsoft/1ds-* deps"
++
++echo "== Phase 6: Force-disable telemetry in product.json =="
++python3 - <<'EOF'
++import json
++p = json.load(open('product.json'))
++p['nameShort'] = 'Code Minimal'
++p['nameLong'] = 'Code Minimal - OSS'
++p['enableTelemetry'] = False
++p['enabledTelemetryLevels'] = {'error': False, 'usage': False}
++p['updateUrl'] = None
++p.pop('aiConfig', None)
++p['extensionsGallery'] = None
++p.pop('surveys', None)
++json.dump(p, open('product.json','w'), indent='\t')
++EOF
++echo "  product.json: telemetry off, updates off, gallery disabled"
++
++echo "== DONE. Run verification next. =="
